@@ -86,36 +86,6 @@
   function $(id){return document.getElementById(id)}
   function later(ms,fn){setTimeout(fn,ms)}
 
-  /* A small original, gentle melody. It begins only after a tap. */
-  var musicBtn=$('musicBtn'), audioCtx=null, musicTimer=null, musicOn=false, musicStep=0;
-  var melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
-  function playTone(freq,when,duration,volume){
-    var osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.type='sine';osc.frequency.value=freq;
-    gain.gain.setValueAtTime(0.0001,when);
-    gain.gain.exponentialRampToValueAtTime(volume,when+.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
-    osc.connect(gain);gain.connect(audioCtx.destination);
-    osc.start(when);osc.stop(when+duration+.03);
-  }
-  function playMusicStep(){
-    var now=audioCtx.currentTime, note=melody[musicStep%melody.length];
-    playTone(note,now,.62,.045);
-    playTone(note/2,now,.72,.018);
-    musicStep++;
-  }
-  musicBtn.addEventListener('click',function(){
-    if(!musicOn){
-      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-      audioCtx.resume();musicOn=true;musicStep=0;playMusicStep();
-      musicTimer=setInterval(playMusicStep,720);
-      musicBtn.classList.add('on');musicBtn.setAttribute('aria-pressed','true');musicBtn.textContent='♫ Музыка играет';
-    }else{
-      clearInterval(musicTimer);musicTimer=null;musicOn=false;
-      musicBtn.classList.remove('on');musicBtn.setAttribute('aria-pressed','false');musicBtn.textContent='♪ Включить музыку';
-    }
-  });
-
   /* screen 1 -> 2 */
   var opened=false;
   function open(){
