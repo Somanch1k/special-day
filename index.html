@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наш особенный день</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="hearts"></div>
+
+<!-- 1. COVER -->
+<main class="stage" id="cover">
+  <div class="duo cover-duo"><div class="who b" data-av="boy"></div><div class="mid"><span class="ic" data-ic="heart" data-c="#ff6f9c"></span></div><div class="who g" data-av="girl"></div></div>
+  <div class="envelope" id="env" aria-label="Открыть">
+    <div class="env-body"></div><div class="env-flap"></div><div class="seal"><span class="ic" data-ic="heart" data-c="#fff"></span></div>
+  </div>
+  <div class="kicker">моя любимая Алиска,</div>
+  <h1 class="cover-title">я приготовил для тебя<br>кое-что особенное</h1>
+  <button class="btn" id="openBtn">Открыть</button>
+</main>
+
+<!-- 2. CALENDAR -->
+<main class="stage hidden" id="calStage">
+  <div class="card">
+    <div class="special">сегодня особенный день</div>
+    <div class="month">Декабрь</div>
+    <div class="year">2026</div>
+    <div class="grid" id="grid"></div>
+    <div class="divider"></div>
+    <div class="reveal" id="r1">
+      <div class="anniv">Два года назад мы начали<br>нашу историю любви</div>
+      <div class="anniv2"><b>2 года</b> вместе</div>
+      <div class="soft">и каждый день рядом с тобой — мой самый любимый</div>
+      <div class="tap">нажми на нашу дату</div>
+    </div>
+  </div>
+</main>
+
+<!-- 3. TIME + QUESTION -->
+<main class="stage hidden" id="timeStage">
+  <div class="card">
+    <div class="reveal at" id="t1">Жду тебя в</div>
+    <div class="clock-wrap reveal" id="t2">
+      <svg class="clock" viewBox="0 0 220 220" aria-label="14:30">
+        <defs>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe6b4"/><stop offset=".5" stop-color="#d9a955"/><stop offset="1" stop-color="#a9772e"/></linearGradient>
+          <radialGradient id="face" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fdeee6"/></radialGradient>
+        </defs>
+        <circle cx="110" cy="110" r="106" fill="url(#rim)"/>
+        <circle cx="110" cy="110" r="97" fill="#fff4e0" opacity=".9"/>
+        <circle cx="110" cy="110" r="94" fill="url(#face)"/>
+        <circle cx="110" cy="110" r="86" fill="none" stroke="#f3b6c6" stroke-width="1.2"/>
+        <g id="ticks"></g>
+        <g id="nums" font-family="Playfair Display, serif" font-weight="700" fill="#8c1d40" text-anchor="middle"></g>
+        <path d="M110 50 c-4 -5 -11 -1 -8 5 c2 3 8 7 8 7 s6 -4 8 -7 c3 -6 -4 -10 -8 -5z" transform="translate(0 6) scale(1)" fill="none"/>
+        <path transform="translate(104 128) scale(.38)" d="M16 29 C6 21 2 15.5 2 10.5 C2 6 5.5 3 9.5 3 C12.3 3 14.8 4.5 16 7 C17.2 4.5 19.7 3 22.5 3 C26.5 3 30 6 30 10.5 C30 15.5 26 21 16 29Z" fill="#e63e6d"/>
+        <g class="hand" id="hH"><path d="M0 -50 Q6 -24 4.5 5 Q0 9 -4.5 5 Q-6 -24 0 -50Z" transform="translate(110 110)" fill="#8c1d40"/></g>
+        <g class="hand" id="hM"><path d="M0 -76 Q4 -32 3.2 5 Q0 8 -3.2 5 Q-4 -32 0 -76Z" transform="translate(110 110)" fill="#4a2030"/></g>
+        
+        <circle cx="110" cy="110" r="7" fill="#e63e6d"/><circle cx="110" cy="110" r="2.6" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="reveal digital" id="t3">14:30</div>
+    <div class="reveal where" id="t4">возле твоего дома</div>
+    <div class="reveal late" id="t5">И не опаздывай <span class="ic" data-ic="wink" style="margin-left:4px"></span></div>
+
+    <div class="divider"></div>
+
+    <div class="reveal ask" id="t6">
+      <div class="bubble" id="bubble">Ты придёшь?</div>
+      <div class="duo" id="duo"><div class="who b" data-av="boy" id="boy"></div><div class="mid"><span class="ic" data-ic="heart"></span></div><div class="who g" data-av="girl" id="girl"></div></div>
+      <div class="btn-row">
+        <button class="btn" id="yesBtn">Да</button>
+        <span class="slot" id="slot"><button class="btn" id="noBtn">Нет</button></span>
+      </div>
+      <div class="reveal final" id="final">
+        <div class="final-t">Одевайся тепло и красиво</div>
+        <div class="final-s">Тёплое сверху, красивое под ним</div>
+      </div>
+      <div class="reveal ps" id="ps">P.S. Спустись сейчас, пожалуйста — хочу тебя увидеть <span class="ic" data-ic="wink" style="margin-left:3px"></span></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/avatars.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
