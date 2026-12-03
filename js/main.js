@@ -154,7 +154,27 @@
       tries=0, done=false, moved=false;
   var phrases=['Ну Алисочка...','Ну киса...','Ну любимая...','Ну булочка...','Ну солнышко...','Ну красавица...','Ну заинька...','Ну пожалуйста, Алисочка...'];
   var noTexts=['Нет','Нет?','Точно нет?','Нет...','Ну нет','Неа','Нет','Нет'];
+  // Адрес Cloudflare Worker для Telegram-уведомлений.
+  // Токен бота здесь хранить нельзя: этот файл виден всем посетителям сайта.
+  var notifyEndpoint='https://special-day-notifier.ndevv100.workers.dev';
+  var seenPhrases=[];
   function say(t){bubble.innerHTML=t;bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');}
+
+  function notifyAboutYes(){
+    if(!notifyEndpoint) return;
+    var payload={
+      event:'yes',
+      noAttempts:tries,
+      seenPhrases:seenPhrases,
+      acceptedAt:new Date().toISOString()
+    };
+    fetch(notifyEndpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload),
+      keepalive:true
+    }).catch(function(){});
+  }
 
   function dodge(e){
     if(done) return;
@@ -175,7 +195,9 @@
     no.style.left=x+'px'; no.style.top=y+'px';
     yes.style.fontSize=Math.min(30,19+tries*1.6)+'px';
     yes.style.padding=(14+tries)+'px '+(30+tries*3)+'px';
-    say(phrases[Math.min(tries-1,phrases.length-1)]);
+    var phrase=phrases[Math.min(tries-1,phrases.length-1)];
+    seenPhrases.push(phrase);
+    say(phrase);
     boyAv.classList.add('sad');
     if(tries>=4) girlAv.classList.add('sad');
   }
@@ -192,6 +214,7 @@
     yes.textContent='Люблю тебя';
     yes.style.fontSize='20px';yes.style.padding='14px 30px';
     no.style.display='none';$('slot').style.display='none';
+    notifyAboutYes();
     var r=yes.getBoundingClientRect();
     burst(r.left+r.width/2,r.top+r.height/2,22);
     later(1100,function(){
